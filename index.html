@@ -3,1021 +3,504 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Management</title>
+  <title>Happy New Year 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --ink: #f8f1dc;
+      --gold: #e8c872;
+      --gold-deep: #a67c2d;
+      --night: #06101f;
+      --navy: #0c1c38;
+    }
+
     * { box-sizing: border-box; }
 
-    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #03060d;
+      color: var(--ink);
+      font-family: "Cormorant Garamond", Georgia, serif;
+    }
 
     body {
-      margin: 0;
       min-height: 100vh;
-      font-family: "Segoe UI", system-ui, sans-serif;
-      background: #efeae3;
-      color: #1c1916;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
     }
 
-    .wrap {
-      width: min(1080px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 28px 0 48px;
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100dvh * 9 / 16));
+      height: min(100dvh, calc(100vw * 16 / 9));
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 108%, rgba(201, 154, 62, 0.28), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 18% 12%, rgba(90, 130, 210, 0.18), transparent 70%),
+        radial-gradient(ellipse 40% 30% at 88% 18%, rgba(212, 168, 74, 0.12), transparent 70%),
+        linear-gradient(180deg, #081428 0%, #06101f 42%, #0a1830 100%);
+      box-shadow: 0 0 0 1px rgba(232, 200, 114, 0.18), 0 30px 80px rgba(0, 0, 0, 0.45);
     }
 
-    header {
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .glow-orb.a {
+      width: 46%;
+      height: 22%;
+      left: 27%;
+      top: 34%;
+      background: radial-gradient(circle, rgba(232, 196, 110, 0.28), transparent 70%);
+      animation: breathe 6.5s ease-in-out infinite;
+    }
+
+    .glow-orb.b {
+      width: 30%;
+      height: 16%;
+      left: 8%;
+      top: 62%;
+      background: radial-gradient(circle, rgba(120, 160, 255, 0.16), transparent 70%);
+      animation: breathe 8s ease-in-out infinite reverse;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, transparent 42%, rgba(2, 6, 14, 0.55) 100%),
+        linear-gradient(180deg, rgba(3, 8, 18, 0.35), transparent 18%, transparent 78%, rgba(3, 8, 18, 0.55));
+    }
+
+    .frame {
+      position: absolute;
+      inset: 4.2% 6.2%;
+      border: 1px solid rgba(232, 200, 114, 0.55);
+      box-shadow:
+        inset 0 0 0 6px rgba(6, 16, 31, 0.2),
+        inset 0 0 0 7px rgba(232, 200, 114, 0.28);
+      pointer-events: none;
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #f0d48a;
+    }
+
+    .frame::before {
+      top: -2px;
+      left: -2px;
+      border-right: 0;
+      border-bottom: 0;
+    }
+
+    .frame::after {
+      right: -2px;
+      bottom: -2px;
+      border-left: 0;
+      border-top: 0;
+    }
+
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #f0d48a;
+      pointer-events: none;
+    }
+
+    .corner.tr { top: calc(4.2% - 2px); right: calc(6.2% - 2px); border-left: 0; border-bottom: 0; }
+    .corner.bl { bottom: calc(4.2% - 2px); left: calc(6.2% - 2px); border-right: 0; border-top: 0; }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      height: 100%;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      justify-content: center;
+      text-align: center;
+      padding: 14% 11% 10%;
     }
 
     .mark {
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: #0e6b66;
-      color: #fff;
-      font-weight: 700;
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.34em;
+      font-size: clamp(10px, 2.15vw, 13px);
+      color: #f3e2b0;
+      text-transform: uppercase;
+      margin: 0 0 0.85rem;
+      padding-left: 0.34em;
+      text-shadow: 0 0 18px rgba(232, 200, 114, 0.45);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .brand p {
-      margin: 2px 0 0;
-      color: #6d655d;
-      font-size: 0.85rem;
-    }
-
-    .who {
+    .flourish {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 0.7rem;
+      width: min(78%, 280px);
+      color: var(--gold);
+      margin-bottom: 0.35rem;
     }
 
-    #role {
+    .flourish span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232, 200, 114, 0.9), transparent);
+    }
+
+    .flourish i {
+      font-style: normal;
       font-size: 0.85rem;
-      color: #6d655d;
+      text-shadow: 0 0 12px rgba(232, 200, 114, 0.8);
     }
 
-    button, input, select {
-      font: inherit;
+    h1 {
+      margin: 0.15rem 0 0;
+      font-family: "Cinzel", serif;
+      font-weight: 500;
+      font-size: clamp(30px, 7.1vw, 58px);
+      line-height: 1.02;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #fff8e4 0%, #f6e2a8 28%, #e2be66 58%, #b8862f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+      position: relative;
     }
 
-    button {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: #0e6b66;
-      color: #fff;
-      cursor: pointer;
-      font-weight: 650;
-    }
-
-    button:hover { background: #0b5753; }
-    button:disabled {
-      background: #d9d2c8;
-      color: #6d655d;
-      cursor: not-allowed;
-    }
-
-    button.ghost {
-      background: #fff;
-      color: #1c1916;
-      border: 1px solid #e3dcd2;
-    }
-
-    button.ghost:hover { background: #f7f3ee; }
-
-    button.danger {
-      background: #9d3b2a;
-    }
-
-    button.danger:hover { background: #832f22; }
-    button.danger:disabled { background: #d9d2c8; color: #6d655d; }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .tabs button {
-      background: transparent;
-      color: #4d463f;
-      font-weight: 600;
-    }
-
-    .tabs button[aria-selected="true"] {
-      background: #fffdfb;
-      color: #0e6b66;
-      box-shadow: 0 1px 0 rgba(28, 25, 22, 0.04);
-    }
-
-    .panel { display: none; }
-    .panel.active { display: block; }
-
-    .card {
-      background: #fffdfb;
-      border: 1px solid #e3dcd2;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 28px rgba(40, 30, 20, 0.04);
-    }
-
-    .card + .card,
-    .split { margin-top: 14px; }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 14px;
-    }
-
-    h2 {
-      margin: 0 0 4px;
-      font-size: 1.2rem;
-    }
-
-    .hint {
-      margin: 0 0 14px;
-      color: #6d655d;
-      font-size: 0.9rem;
-    }
-
-    svg { width: 100%; height: auto; display: block; }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #4d463f;
-    }
-
-    .swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 6px;
-    }
-
-    form {
-      display: grid;
-      gap: 12px;
-    }
-
-    label {
-      display: grid;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: #4d463f;
-    }
-
-    input, select {
-      padding: 10px 12px;
-      border: 1px solid #e3dcd2;
-      border-radius: 10px;
-      background: #fff;
-      color: inherit;
-    }
-
-    input:focus, select:focus {
-      outline: 2px solid #c9e4e1;
-      border-color: #0e6b66;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .form-row.subjects {
-      grid-template-columns: 1.4fr 0.8fr auto;
-    }
-
-    .banner {
-      padding: 14px;
-      border-radius: 12px;
-      background: #f6f1e8;
-      border: 1px dashed #d9cbb8;
-    }
-
-    .reg-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #eef6f5;
-      border: 1px solid #cfe4e1;
-    }
-
-    .reg-box strong {
+    h1 .line {
       display: block;
-      margin-top: 4px;
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 1.35rem;
-      letter-spacing: 0.03em;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
+    .shimmer {
+      position: relative;
     }
 
-    th, td {
-      text-align: left;
-      padding: 10px 8px;
-      border-bottom: 1px solid #eee6dc;
-      vertical-align: middle;
+    .shimmer::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 245, 0.85) 48%, transparent 62%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sweep 4.8s ease-in-out infinite;
+      pointer-events: none;
     }
 
-    th {
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #6d655d;
-      font-weight: 650;
-    }
-
-    tr.selected { background: #f4faf9; }
-
-    .mono {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 0.86rem;
-    }
-
-    .actions {
+    .year-wrap {
+      margin: 0.85rem 0 0.2rem;
       display: flex;
-      gap: 6px;
-      justify-content: flex-end;
-    }
-
-    .actions button {
-      padding: 7px 10px;
-      font-size: 0.82rem;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 18px;
-      margin: 0;
-    }
-
-    .detail-grid div { margin: 0; }
-    .detail-grid dt {
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: #6d655d;
-    }
-    .detail-grid dd {
-      margin: 4px 0 0;
-      font-weight: 650;
-    }
-
-    .subject-list, .note-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    .row-item, .note-item {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 12px;
-      border: 1px solid #eee6dc;
-      border-radius: 12px;
+      gap: 0.85rem;
     }
 
-    .note-item { cursor: pointer; text-align: left; width: 100%; background: #fff; color: inherit; font-weight: 500; }
-    .note-item:hover { border-color: #0e6b66; }
-
-    .meta { color: #6d655d; font-size: 0.82rem; margin-top: 3px; }
-
-    .reader {
-      max-width: 68ch;
+    .year-wrap .rule {
+      width: clamp(28px, 8vw, 64px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e8c872);
     }
 
-    .reader h2 { margin-top: 12px; }
-    .prose p { line-height: 1.6; }
-
-    dialog {
-      border: 1px solid #e3dcd2;
-      border-radius: 16px;
-      padding: 20px;
-      width: min(380px, calc(100% - 32px));
-      box-shadow: 0 20px 50px rgba(40, 30, 20, 0.16);
+    .year-wrap .rule.right {
+      background: linear-gradient(90deg, #e8c872, transparent);
     }
 
-    dialog::backdrop { background: rgba(28, 25, 22, 0.35); }
-
-    .dialog-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 8px;
+    .year {
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      font-size: clamp(40px, 9.2vw, 76px);
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+      line-height: 1;
+      background: linear-gradient(180deg, #fffdf6 0%, #f8e7b2 35%, #d7ae55 70%, #8d6424 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 18px rgba(232, 196, 110, 0.35));
     }
 
-    .error {
-      margin: 0;
-      color: #9d3b2a;
-      font-size: 0.85rem;
-      min-height: 1.1em;
+    .script {
+      margin: 0.55rem 0 0;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(30px, 6.6vw, 48px);
+      font-weight: 400;
+      color: #f6e7c1;
+      text-shadow: 0 0 22px rgba(232, 200, 114, 0.35);
     }
 
-    .empty {
-      margin: 0;
-      color: #6d655d;
+    .wish {
+      margin: 0.45rem auto 0;
+      max-width: 16em;
+      font-size: clamp(15px, 3.15vw, 20px);
+      line-height: 1.4;
+      font-weight: 500;
+      font-style: italic;
+      color: rgba(248, 241, 220, 0.88);
+      letter-spacing: 0.01em;
     }
 
-    @media (max-width: 800px) {
-      .split, .form-row, .form-row.subjects, .detail-grid { grid-template-columns: 1fr; }
-      header { align-items: flex-start; flex-direction: column; }
+    .footer-mark {
+      margin: 0.95rem 0 0;
+      font-family: "Cinzel", serif;
+      letter-spacing: 0.36em;
+      font-size: clamp(9px, 1.9vw, 12px);
+      padding-left: 0.36em;
+      color: rgba(243, 226, 176, 0.75);
+      text-transform: uppercase;
+    }
+
+    .spark {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff6d4;
+      box-shadow: 0 0 8px 2px rgba(255, 230, 160, 0.85);
+      pointer-events: none;
+      animation: twinkle var(--d, 2.4s) ease-in-out infinite;
+      opacity: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.4); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes sweep {
+      0%, 62% { background-position: 140% 0; }
+      100% { background-position: -40% 0; }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shimmer::after,
+      .glow-orb,
+      .spark { animation: none; }
+      .spark { opacity: 0.7; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <div class="mark" aria-hidden="true">S</div>
-        <div>
-          <h1>Student Management</h1>
-          <p>Desk for records, subjects, and notes</p>
-        </div>
-      </div>
-      <div class="who">
-        <span id="role">Viewing as guest</span>
-        <button type="button" id="auth-btn" class="ghost">Admin login</button>
-      </div>
-    </header>
+  <main class="stage" id="stage" aria-label="Happy New Year 2027 greeting card">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="glow-orb a"></div>
+    <div class="glow-orb b"></div>
+    <div class="vignette"></div>
+    <div class="frame"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div id="sparks" aria-hidden="true"></div>
 
-    <nav class="tabs" role="tablist" aria-label="Features">
-      <button type="button" role="tab" id="tab-dashboard" aria-controls="dashboard" aria-selected="true">Dashboard</button>
-      <button type="button" role="tab" id="tab-add" aria-controls="add" aria-selected="false">Add student</button>
-      <button type="button" role="tab" id="tab-students" aria-controls="students" aria-selected="false">Student details</button>
-      <button type="button" role="tab" id="tab-subjects" aria-controls="subjects" aria-selected="false">Subjects</button>
-      <button type="button" role="tab" id="tab-notes" aria-controls="notes" aria-selected="false">Notes</button>
-    </nav>
-
-    <section id="dashboard" class="panel active" role="tabpanel" aria-labelledby="tab-dashboard">
-      <div class="card">
-        <h2>Student activity</h2>
-        <p class="hint">Sample overview for this week. The charts use dummy data and stay fixed.</p>
-        <div id="line-chart"></div>
+    <section class="card">
+      <p class="mark">A golden beginning</p>
+      <div class="flourish" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <h1>
+        <span class="line shimmer" data-text="Happy">Happy</span>
+        <span class="line shimmer" data-text="New">New</span>
+        <span class="line shimmer" data-text="Year">Year</span>
+      </h1>
+      <div class="year-wrap">
+        <span class="rule"></span>
+        <div class="year shimmer" data-text="2027">2027</div>
+        <span class="rule right"></span>
       </div>
-      <div class="split">
-        <div class="card">
-          <h2>Activity by subject</h2>
-          <p class="hint">Submissions recorded in the sample week.</p>
-          <div id="bar-chart"></div>
-        </div>
-        <div class="card">
-          <h2>Attendance mix</h2>
-          <p class="hint">Share of the sample check-ins.</p>
-          <div id="donut-chart"></div>
-          <div class="legend" id="donut-legend"></div>
-        </div>
-      </div>
+      <p class="script">with love & light</p>
+      <p class="wish">May this year be luminous, generous, and beautifully yours.</p>
+      <p class="footer-mark">Celebrate · 2027</p>
     </section>
-
-    <section id="add" class="panel" role="tabpanel" aria-labelledby="tab-add" hidden>
-      <div class="card">
-        <h2>Add student</h2>
-        <p class="hint">Only an admin can create a student. A registration number is generated on save.</p>
-        <div id="add-locked" class="banner">
-          <p style="margin:0 0 10px">You are viewing as a guest. Sign in as admin to add a student.</p>
-          <button type="button" id="login-from-add">Admin login</button>
-          <p class="meta">Demo admin: admin / admin123</p>
-        </div>
-        <form id="add-form" hidden>
-          <div class="form-row">
-            <label>Full name
-              <input id="student-name" name="name" required placeholder="Jordan Lee">
-            </label>
-            <label>Grade
-              <select id="student-grade" name="grade" required>
-                <option value="9">9</option>
-                <option value="10" selected>10</option>
-                <option value="11">11</option>
-                <option value="12">12</option>
-              </select>
-            </label>
-            <label>Email
-              <input id="student-email" name="email" type="email" placeholder="jordan@school.edu">
-            </label>
-            <button type="submit">Add student</button>
-          </div>
-          <p class="error" id="add-error"></p>
-        </form>
-        <div id="reg-box" class="reg-box" hidden>
-          <span>Registration number</span>
-          <strong id="reg-value"></strong>
-        </div>
-      </div>
-    </section>
-
-    <section id="students" class="panel" role="tabpanel" aria-labelledby="tab-students" hidden>
-      <div class="card">
-        <h2>Student details</h2>
-        <p class="hint" id="student-count"></p>
-        <div style="overflow-x:auto">
-          <table>
-            <thead>
-              <tr>
-                <th>Registration number</th>
-                <th>Name</th>
-                <th>Grade</th>
-                <th>Email</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="student-rows"></tbody>
-          </table>
-        </div>
-        <p class="empty" id="student-empty" hidden>No students yet.</p>
-      </div>
-      <div class="card" id="detail-card" hidden>
-        <h2>Selected student</h2>
-        <dl class="detail-grid" id="detail-grid"></dl>
-      </div>
-    </section>
-
-    <section id="subjects" class="panel" role="tabpanel" aria-labelledby="tab-subjects" hidden>
-      <div class="card">
-        <h2>Subjects</h2>
-        <p class="hint">Add a subject, or remove one from the list.</p>
-        <form id="subject-form">
-          <div class="form-row subjects">
-            <label>Subject name
-              <input id="subject-name" required placeholder="Chemistry">
-            </label>
-            <label>Code
-              <input id="subject-code" required placeholder="CHE101" maxlength="10">
-            </label>
-            <button type="submit">Add subject</button>
-          </div>
-          <p class="error" id="subject-error"></p>
-        </form>
-        <div class="subject-list" id="subject-list"></div>
-        <p class="empty" id="subject-empty" hidden>No subjects yet.</p>
-      </div>
-    </section>
-
-    <section id="notes" class="panel" role="tabpanel" aria-labelledby="tab-notes" hidden>
-      <div class="card" id="note-list-card">
-        <h2>Notes</h2>
-        <p class="hint">Open a note to read it.</p>
-        <div class="note-list" id="note-list"></div>
-      </div>
-      <div class="card reader" id="note-reader" hidden>
-        <button type="button" class="ghost" id="note-back">All notes</button>
-        <h2 id="note-title"></h2>
-        <p class="meta" id="note-meta"></p>
-        <div class="prose" id="note-body"></div>
-      </div>
-    </section>
-  </div>
-
-  <dialog id="login-dialog">
-    <form method="dialog" id="login-form">
-      <h2>Admin login</h2>
-      <p class="hint">Demo account: admin / admin123</p>
-      <label>Username
-        <input id="login-user" autocomplete="username" required>
-      </label>
-      <label style="margin-top:10px">Password
-        <input id="login-pass" type="password" autocomplete="current-password" required>
-      </label>
-      <p class="error" id="login-error"></p>
-      <div class="dialog-actions">
-        <button type="button" class="ghost" id="login-cancel">Cancel</button>
-        <button type="submit">Sign in</button>
-      </div>
-    </form>
-  </dialog>
+  </main>
 
   <script>
-    const STORAGE_KEY = "sms-v1";
-    const ACTIVITY = {
-      line: [
-        { label: "Mon", value: 42 },
-        { label: "Tue", value: 55 },
-        { label: "Wed", value: 48 },
-        { label: "Thu", value: 63 },
-        { label: "Fri", value: 58 },
-        { label: "Sat", value: 24 },
-        { label: "Sun", value: 18 }
-      ],
-      bars: [
-        { label: "Math", value: 36 },
-        { label: "English", value: 28 },
-        { label: "Physics", value: 22 },
-        { label: "History", value: 18 },
-        { label: "Art", value: 12 }
-      ],
-      donut: [
-        { label: "Present", value: 72, color: "#0e6b66" },
-        { label: "Late", value: 14, color: "#d4a017" },
-        { label: "Absent", value: 14, color: "#c4552a" }
-      ]
-    };
+    const stage = document.getElementById("stage");
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+    const sparks = document.getElementById("sparks");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const seed = () => ({
-      seq: 1006,
-      students: [
-        { id: "s1", studentRegistrationNumber: "SRN-2026-1001", name: "Amina Rahman", grade: "10", email: "amina@school.edu", added: "2026-01-12" },
-        { id: "s2", studentRegistrationNumber: "SRN-2026-1002", name: "Leo Martins", grade: "10", email: "leo@school.edu", added: "2026-01-14" },
-        { id: "s3", studentRegistrationNumber: "SRN-2026-1003", name: "Priya Shah", grade: "11", email: "priya@school.edu", added: "2026-02-02" },
-        { id: "s4", studentRegistrationNumber: "SRN-2026-1004", name: "Noah Kim", grade: "9", email: "noah@school.edu", added: "2026-02-18" },
-        { id: "s5", studentRegistrationNumber: "SRN-2026-1005", name: "Sara Okonkwo", grade: "11", email: "sara@school.edu", added: "2026-03-01" },
-        { id: "s6", studentRegistrationNumber: "SRN-2026-1006", name: "Jonah Ellis", grade: "9", email: "jonah@school.edu", added: "2026-03-09" }
-      ],
-      subjects: [
-        { id: "sub1", name: "Mathematics", code: "MAT101" },
-        { id: "sub2", name: "English", code: "ENG101" },
-        { id: "sub3", name: "Physics", code: "PHY201" },
-        { id: "sub4", name: "History", code: "HIS110" }
-      ],
-      notes: [
-        {
-          id: "n1",
-          title: "Quadratic equations",
-          subject: "Mathematics",
-          date: "2026-03-12",
-          paragraphs: [
-            "A quadratic equation has the form ax² + bx + c = 0, where a is not zero.",
-            "The discriminant b² − 4ac tells you how many real solutions to expect: two, one, or none.",
-            "Complete the square when you need the vertex form, and use the quadratic formula when the numbers are messy."
-          ]
-        },
-        {
-          id: "n2",
-          title: "Lab safety before circuits",
-          subject: "Physics",
-          date: "2026-03-18",
-          paragraphs: [
-            "Check that the power supply is off before you touch a lead.",
-            "Keep liquids away from the bench, and report a warm resistor instead of working around it.",
-            "Write the measured voltage next to the predicted value so the difference is easy to see."
-          ]
-        },
-        {
-          id: "n3",
-          title: "Paragraph unity",
-          subject: "English",
-          date: "2026-03-20",
-          paragraphs: [
-            "A paragraph should make one claim and stay with it.",
-            "Open with the point, follow with evidence, and close by saying what the evidence shows.",
-            "If a sentence introduces a new topic, it belongs in the next paragraph."
-          ]
-        },
-        {
-          id: "n4",
-          title: "Reading a primary source",
-          subject: "History",
-          date: "2026-03-22",
-          paragraphs: [
-            "Note who wrote the source, when, and who they expected to read it.",
-            "Separate what the source states from what you infer about the period.",
-            "A single letter is evidence of a viewpoint, not of everything that happened that year."
-          ]
-        }
-      ]
-    });
+    const palette = [
+      [255, 244, 214],
+      [244, 214, 138],
+      [232, 184, 84],
+      [255, 228, 170],
+      [196, 214, 255],
+      [255, 250, 240]
+    ];
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return seed();
-        const data = JSON.parse(raw);
-        if (!data.students || !data.subjects || !data.notes || !data.seq) return seed();
-        return data;
-      } catch {
-        return seed();
-      }
+    function resize() {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    let state = loadState();
-    let admin = sessionStorage.getItem("sms-admin") === "1";
-    let selectedId = null;
-    let pendingRemove = null;
+    const rockets = [];
+    const motes = [];
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function uid(prefix) {
-      return prefix + Math.random().toString(36).slice(2, 8);
-    }
-
-    function nextRegistrationNumber() {
-      state.seq += 1;
-      return "SRN-" + new Date().getFullYear() + "-" + String(state.seq).padStart(4, "0");
-    }
-
-    function lineChart(points) {
-      const w = 720;
-      const h = 260;
-      const pad = { l: 36, r: 12, t: 16, b: 32 };
-      const max = Math.max(...points.map((p) => p.value));
-      const innerW = w - pad.l - pad.r;
-      const innerH = h - pad.t - pad.b;
-      const coords = points.map((p, i) => {
-        const x = pad.l + (i / (points.length - 1)) * innerW;
-        const y = pad.t + (1 - p.value / max) * innerH;
-        return [x, y];
-      });
-      const line = coords.map((c, i) => (i ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
-      const area = line + " L" + coords[coords.length - 1][0].toFixed(1) + "," + (pad.t + innerH) + " L" + coords[0][0].toFixed(1) + "," + (pad.t + innerH) + " Z";
-      const grid = [0, 0.5, 1].map((t) => {
-        const y = pad.t + (1 - t) * innerH;
-        const label = Math.round(max * t);
-        return '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (w - pad.r) + '" y2="' + y + '" stroke="#eee6dc"/>' +
-          '<text x="' + (pad.l - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6d655d">' + label + "</text>";
-      }).join("");
-      const labels = points.map((p, i) => {
-        return '<text x="' + coords[i][0] + '" y="' + (h - 8) + '" text-anchor="middle" font-size="12" fill="#4d463f">' + p.label + "</text>";
-      }).join("");
-      const dots = coords.map((c) => '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="#0e6b66"/>').join("");
-      return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Line chart of daily student activity">' +
-        grid +
-        '<path d="' + area + '" fill="#0e6b66" opacity="0.12"/>' +
-        '<path d="' + line + '" fill="none" stroke="#0e6b66" stroke-width="2.5"/>' +
-        dots + labels + "</svg>";
-    }
-
-    function barChart(bars) {
-      const w = 520;
-      const h = 260;
-      const pad = { l: 36, r: 12, t: 12, b: 32 };
-      const max = Math.max(...bars.map((b) => b.value));
-      const innerW = w - pad.l - pad.r;
-      const innerH = h - pad.t - pad.b;
-      const gap = 14;
-      const barW = (innerW - gap * (bars.length - 1)) / bars.length;
-      const grid = [0, 0.5, 1].map((t) => {
-        const y = pad.t + (1 - t) * innerH;
-        return '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (w - pad.r) + '" y2="' + y + '" stroke="#eee6dc"/>' +
-          '<text x="' + (pad.l - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6d655d">' + Math.round(max * t) + "</text>";
-      }).join("");
-      const rects = bars.map((b, i) => {
-        const bh = (b.value / max) * innerH;
-        const x = pad.l + i * (barW + gap);
-        const y = pad.t + innerH - bh;
-        return '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + bh + '" rx="6" fill="#0e6b66">' +
-          '<title>' + b.label + ": " + b.value + "</title></rect>" +
-          '<text x="' + (x + barW / 2) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="12" fill="#4d463f">' + b.label + "</text>";
-      }).join("");
-      return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Bar chart of activity by subject">' + grid + rects + "</svg>";
-    }
-
-    function donutChart(segments) {
-      const total = segments.reduce((sum, s) => sum + s.value, 0);
-      const r = 70;
-      const c = 2 * Math.PI * r;
-      let offset = 0;
-      const rings = segments.map((s) => {
-        const len = (s.value / total) * c;
-        const circle = '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="22" ' +
-          'stroke-dasharray="' + len.toFixed(2) + " " + (c - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" ' +
-          'transform="rotate(-90 100 100)"/>';
-        offset += len;
-        return circle;
-      }).join("");
-      return '<svg viewBox="0 0 200 200" role="img" aria-label="Donut chart of attendance mix">' +
-        rings +
-        '<circle cx="100" cy="100" r="48" fill="#fffdfb"/>' +
-        '<text x="100" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#1c1916">' + total + "</text>" +
-        '<text x="100" y="116" text-anchor="middle" font-size="11" fill="#6d655d">check-ins</text>' +
-        "</svg>";
-    }
-
-    function drawCharts() {
-      document.getElementById("line-chart").innerHTML = lineChart(ACTIVITY.line);
-      document.getElementById("bar-chart").innerHTML = barChart(ACTIVITY.bars);
-      document.getElementById("donut-chart").innerHTML = donutChart(ACTIVITY.donut);
-      const legend = document.getElementById("donut-legend");
-      legend.replaceChildren();
-      ACTIVITY.donut.forEach((s) => {
-        const item = document.createElement("span");
-        const swatch = document.createElement("span");
-        swatch.className = "swatch";
-        swatch.style.background = s.color;
-        item.append(swatch, document.createTextNode(s.label + " " + s.value + "%"));
-        legend.append(item);
+    function spawnRocket() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      rockets.push({
+        x: w * (0.18 + Math.random() * 0.64),
+        y: h + 8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: -(6.2 + Math.random() * 2.6),
+        target: h * (0.08 + Math.random() * 0.32),
+        color,
+        life: 0,
+        kind: Math.random() < 0.28 ? "ring" : Math.random() < 0.45 ? "willow" : "burst"
       });
     }
 
-    function applyAuth() {
-      document.getElementById("role").textContent = admin ? "Signed in as admin" : "Viewing as guest";
-      document.getElementById("auth-btn").textContent = admin ? "Log out" : "Admin login";
-      document.getElementById("add-locked").hidden = admin;
-      document.getElementById("add-form").hidden = !admin;
-      document.querySelectorAll("[data-remove-student]").forEach((button) => {
-        button.disabled = !admin;
-        button.title = admin ? "Remove student" : "Admin only";
-      });
-    }
-
-    function renderStudents() {
-      const body = document.getElementById("student-rows");
-      body.replaceChildren();
-      document.getElementById("student-count").textContent = state.students.length + " students on record.";
-      document.getElementById("student-empty").hidden = state.students.length > 0;
-      state.students.forEach((student) => {
-        const tr = document.createElement("tr");
-        if (student.id === selectedId) tr.className = "selected";
-        const reg = document.createElement("td");
-        reg.className = "mono";
-        reg.textContent = student.studentRegistrationNumber;
-        const name = document.createElement("td");
-        name.textContent = student.name;
-        const grade = document.createElement("td");
-        grade.textContent = student.grade;
-        const email = document.createElement("td");
-        email.textContent = student.email || "—";
-        const actions = document.createElement("td");
-        const wrap = document.createElement("div");
-        wrap.className = "actions";
-        const details = document.createElement("button");
-        details.type = "button";
-        details.className = "ghost";
-        details.textContent = "Details";
-        details.addEventListener("click", () => showDetails(student.id));
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "danger";
-        remove.dataset.removeStudent = student.id;
-        remove.textContent = pendingRemove === student.id ? "Confirm remove" : "Remove";
-        remove.addEventListener("click", () => removeStudent(student.id));
-        wrap.append(details, remove);
-        actions.append(wrap);
-        tr.append(reg, name, grade, email, actions);
-        body.append(tr);
-      });
-      applyAuth();
-      renderDetails();
-    }
-
-    function renderDetails() {
-      const card = document.getElementById("detail-card");
-      const grid = document.getElementById("detail-grid");
-      const student = state.students.find((item) => item.id === selectedId);
-      if (!student) {
-        card.hidden = true;
-        grid.replaceChildren();
-        return;
-      }
-      card.hidden = false;
-      const fields = [
-        ["Registration number", student.studentRegistrationNumber],
-        ["Name", student.name],
-        ["Grade", student.grade],
-        ["Email", student.email || "—"],
-        ["Added", student.added]
-      ];
-      grid.replaceChildren();
-      fields.forEach(([label, value]) => {
-        const pair = document.createElement("div");
-        const dt = document.createElement("dt");
-        dt.textContent = label;
-        const dd = document.createElement("dd");
-        dd.textContent = value;
-        pair.append(dt, dd);
-        grid.append(pair);
-      });
-    }
-
-    function showDetails(id) {
-      selectedId = id;
-      pendingRemove = null;
-      renderStudents();
-      document.getElementById("detail-card").scrollIntoView({ block: "nearest" });
-    }
-
-    function removeStudent(id) {
-      if (!admin) return;
-      if (pendingRemove !== id) {
-        pendingRemove = id;
-        renderStudents();
-        return;
-      }
-      state.students = state.students.filter((student) => student.id !== id);
-      if (selectedId === id) selectedId = null;
-      pendingRemove = null;
-      save();
-      renderStudents();
-    }
-
-    function renderSubjects() {
-      const list = document.getElementById("subject-list");
-      list.replaceChildren();
-      document.getElementById("subject-empty").hidden = state.subjects.length > 0;
-      state.subjects.forEach((subject) => {
-        const row = document.createElement("div");
-        row.className = "row-item";
-        const text = document.createElement("div");
-        const name = document.createElement("strong");
-        name.textContent = subject.name;
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = subject.code;
-        text.append(name, meta);
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "danger";
-        remove.textContent = "Remove";
-        remove.addEventListener("click", () => {
-          state.subjects = state.subjects.filter((item) => item.id !== subject.id);
-          save();
-          renderSubjects();
+    function burst(r) {
+      const count = r.kind === "ring" ? 46 : r.kind === "willow" ? 54 : 72;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.08;
+        const speed = r.kind === "ring"
+          ? 1.7 + Math.random() * 0.35
+          : r.kind === "willow"
+            ? 0.6 + Math.random() * 1.8
+            : 0.5 + Math.random() * 3.1;
+        motes.push({
+          x: r.x,
+          y: r.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          g: r.kind === "willow" ? 0.028 : 0.016,
+          drag: r.kind === "willow" ? 0.985 : 0.975,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.01,
+          size: 1.1 + Math.random() * 1.6,
+          color: Math.random() < 0.18 ? palette[0] : r.color,
+          spark: Math.random() < 0.35
         });
-        row.append(text, remove);
-        list.append(row);
+      }
+    }
+
+    function tick() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      if (!reduced && Math.random() < 0.055 && rockets.length < 5) spawnRocket();
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.025;
+        ctx.save();
+        ctx.shadowColor = `rgba(${r.color.join(",")},0.9)`;
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = `rgba(${r.color.join(",")},0.95)`;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        ctx.fillStyle = `rgba(255,236,190,0.4)`;
+        ctx.fillRect(r.x - 0.7, r.y + 2, 1.4, 14);
+        if (r.y <= r.target || r.vy > -0.4) {
+          burst(r);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = motes.length - 1; i >= 0; i--) {
+        const p = motes[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.g;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          motes.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.shadowColor = `rgba(${p.color.join(",")},0.9)`;
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = `rgb(${p.color.join(",")})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * (0.55 + p.life), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        if (p.spark) {
+          ctx.globalAlpha = p.life * 0.45;
+          ctx.fillRect(p.x - 4 * p.life, p.y, 8 * p.life, 0.6);
+          ctx.fillRect(p.x, p.y - 4 * p.life, 0.6, 8 * p.life);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      if (!reduced) requestAnimationFrame(tick);
+    }
+
+    function seedSparks() {
+      const spots = [
+        [12, 18], [22, 30], [78, 16], [88, 28], [14, 72], [84, 68],
+        [50, 12], [30, 48], [70, 44], [18, 88], [80, 86], [62, 22],
+        [40, 78], [90, 48], [8, 46]
+      ];
+      spots.forEach(([x, y], i) => {
+        const s = document.createElement("span");
+        s.className = "spark";
+        s.style.left = x + "%";
+        s.style.top = y + "%";
+        s.style.setProperty("--d", (1.8 + (i % 5) * 0.45) + "s");
+        s.style.animationDelay = (i * 0.27) + "s";
+        sparks.appendChild(s);
       });
     }
 
-    function renderNotes() {
-      const list = document.getElementById("note-list");
-      list.replaceChildren();
-      state.notes.forEach((note) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "note-item";
-        const text = document.createElement("span");
-        const title = document.createElement("strong");
-        title.textContent = note.title;
-        const meta = document.createElement("span");
-        meta.className = "meta";
-        meta.textContent = note.subject + " · " + note.date;
-        text.append(title, meta);
-        const read = document.createElement("span");
-        read.textContent = "Read";
-        button.append(text, read);
-        button.addEventListener("click", () => openNote(note.id));
-        list.append(button);
-      });
+    resize();
+    seedSparks();
+    window.addEventListener("resize", resize);
+    if (reduced) {
+      spawnRocket();
+      rockets.forEach((r) => { r.y = r.target; burst(r); });
+      rockets.length = 0;
+      tick();
+    } else {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(spawnRocket, 280 * i);
+      }
+      requestAnimationFrame(tick);
     }
-
-    function openNote(id) {
-      const note = state.notes.find((item) => item.id === id);
-      if (!note) return;
-      document.getElementById("note-list-card").hidden = true;
-      const reader = document.getElementById("note-reader");
-      reader.hidden = false;
-      document.getElementById("note-title").textContent = note.title;
-      document.getElementById("note-meta").textContent = note.subject + " · " + note.date;
-      const body = document.getElementById("note-body");
-      body.replaceChildren();
-      note.paragraphs.forEach((paragraph) => {
-        const p = document.createElement("p");
-        p.textContent = paragraph;
-        body.append(p);
-      });
-    }
-
-    function showTab(name) {
-      document.querySelectorAll(".tabs [role='tab']").forEach((tab) => {
-        const on = tab.id === "tab-" + name;
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      document.querySelectorAll(".panel").forEach((panel) => {
-        const on = panel.id === name;
-        panel.classList.toggle("active", on);
-        panel.hidden = !on;
-      });
-    }
-
-    function openLogin() {
-      document.getElementById("login-error").textContent = "";
-      document.getElementById("login-dialog").showModal();
-    }
-
-    document.querySelector(".tabs").addEventListener("click", (event) => {
-      const tab = event.target.closest("[role='tab']");
-      if (!tab) return;
-      showTab(tab.id.replace("tab-", ""));
-    });
-
-    document.getElementById("auth-btn").addEventListener("click", () => {
-      if (admin) {
-        admin = false;
-        sessionStorage.removeItem("sms-admin");
-        pendingRemove = null;
-        applyAuth();
-        renderStudents();
-        return;
-      }
-      openLogin();
-    });
-
-    document.getElementById("login-from-add").addEventListener("click", openLogin);
-    document.getElementById("login-cancel").addEventListener("click", () => {
-      document.getElementById("login-dialog").close();
-    });
-
-    document.getElementById("login-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const user = document.getElementById("login-user").value.trim();
-      const pass = document.getElementById("login-pass").value;
-      if (user === "admin" && pass === "admin123") {
-        admin = true;
-        sessionStorage.setItem("sms-admin", "1");
-        document.getElementById("login-dialog").close();
-        applyAuth();
-        renderStudents();
-        return;
-      }
-      document.getElementById("login-error").textContent = "Those credentials do not match the admin account.";
-    });
-
-    document.getElementById("add-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!admin) return;
-      const name = document.getElementById("student-name").value.trim();
-      const grade = document.getElementById("student-grade").value;
-      const email = document.getElementById("student-email").value.trim();
-      const error = document.getElementById("add-error");
-      if (!name) {
-        error.textContent = "Enter the student's name.";
-        return;
-      }
-      if (email && !email.includes("@")) {
-        error.textContent = "Enter a valid email or leave it blank.";
-        return;
-      }
-      error.textContent = "";
-      const studentRegistrationNumber = nextRegistrationNumber();
-      const student = {
-        id: uid("s"),
-        studentRegistrationNumber,
-        name,
-        grade,
-        email,
-        added: new Date().toISOString().slice(0, 10)
-      };
-      state.students.push(student);
-      selectedId = student.id;
-      save();
-      event.target.reset();
-      document.getElementById("reg-box").hidden = false;
-      document.getElementById("reg-value").textContent = studentRegistrationNumber;
-      renderStudents();
-    });
-
-    document.getElementById("subject-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const name = document.getElementById("subject-name").value.trim();
-      const code = document.getElementById("subject-code").value.trim().toUpperCase();
-      const error = document.getElementById("subject-error");
-      if (!name || !code) {
-        error.textContent = "Enter a subject name and code.";
-        return;
-      }
-      if (state.subjects.some((subject) => subject.code === code)) {
-        error.textContent = "That subject code is already in use.";
-        return;
-      }
-      error.textContent = "";
-      state.subjects.push({ id: uid("sub"), name, code });
-      save();
-      event.target.reset();
-      renderSubjects();
-    });
-
-    document.getElementById("note-back").addEventListener("click", () => {
-      document.getElementById("note-reader").hidden = true;
-      document.getElementById("note-list-card").hidden = false;
-    });
-
-    drawCharts();
-    renderStudents();
-    renderSubjects();
-    renderNotes();
-    applyAuth();
-    showTab("dashboard");
   </script>
 </body>
 </html>
