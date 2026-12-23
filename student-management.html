@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #efeae3;
+      color: #1c1916;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #0e6b66;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: #6d655d;
+      font-size: 0.85rem;
+    }
+
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #role {
+      font-size: 0.85rem;
+      color: #6d655d;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #0e6b66;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 650;
+    }
+
+    button:hover { background: #0b5753; }
+    button:disabled {
+      background: #d9d2c8;
+      color: #6d655d;
+      cursor: not-allowed;
+    }
+
+    button.ghost {
+      background: #fff;
+      color: #1c1916;
+      border: 1px solid #e3dcd2;
+    }
+
+    button.ghost:hover { background: #f7f3ee; }
+
+    button.danger {
+      background: #9d3b2a;
+    }
+
+    button.danger:hover { background: #832f22; }
+    button.danger:disabled { background: #d9d2c8; color: #6d655d; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .tabs button {
+      background: transparent;
+      color: #4d463f;
+      font-weight: 600;
+    }
+
+    .tabs button[aria-selected="true"] {
+      background: #fffdfb;
+      color: #0e6b66;
+      box-shadow: 0 1px 0 rgba(28, 25, 22, 0.04);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: #fffdfb;
+      border: 1px solid #e3dcd2;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(40, 30, 20, 0.04);
+    }
+
+    .card + .card,
+    .split { margin-top: 14px; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 14px;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+    }
+
+    .hint {
+      margin: 0 0 14px;
+      color: #6d655d;
+      font-size: 0.9rem;
+    }
+
+    svg { width: 100%; height: auto; display: block; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #4d463f;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #4d463f;
+    }
+
+    input, select {
+      padding: 10px 12px;
+      border: 1px solid #e3dcd2;
+      border-radius: 10px;
+      background: #fff;
+      color: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #c9e4e1;
+      border-color: #0e6b66;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-row.subjects {
+      grid-template-columns: 1.4fr 0.8fr auto;
+    }
+
+    .banner {
+      padding: 14px;
+      border-radius: 12px;
+      background: #f6f1e8;
+      border: 1px dashed #d9cbb8;
+    }
+
+    .reg-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #eef6f5;
+      border: 1px solid #cfe4e1;
+    }
+
+    .reg-box strong {
+      display: block;
+      margin-top: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 1.35rem;
+      letter-spacing: 0.03em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eee6dc;
+      vertical-align: middle;
+    }
+
+    th {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6d655d;
+      font-weight: 650;
+    }
+
+    tr.selected { background: #f4faf9; }
+
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.86rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .actions button {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 0;
+    }
+
+    .detail-grid div { margin: 0; }
+    .detail-grid dt {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #6d655d;
+    }
+    .detail-grid dd {
+      margin: 4px 0 0;
+      font-weight: 650;
+    }
+
+    .subject-list, .note-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .row-item, .note-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #eee6dc;
+      border-radius: 12px;
+    }
+
+    .note-item { cursor: pointer; text-align: left; width: 100%; background: #fff; color: inherit; font-weight: 500; }
+    .note-item:hover { border-color: #0e6b66; }
+
+    .meta { color: #6d655d; font-size: 0.82rem; margin-top: 3px; }
+
+    .reader {
+      max-width: 68ch;
+    }
+
+    .reader h2 { margin-top: 12px; }
+    .prose p { line-height: 1.6; }
+
+    dialog {
+      border: 1px solid #e3dcd2;
+      border-radius: 16px;
+      padding: 20px;
+      width: min(380px, calc(100% - 32px));
+      box-shadow: 0 20px 50px rgba(40, 30, 20, 0.16);
+    }
+
+    dialog::backdrop { background: rgba(28, 25, 22, 0.35); }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .error {
+      margin: 0;
+      color: #9d3b2a;
+      font-size: 0.85rem;
+      min-height: 1.1em;
+    }
+
+    .empty {
+      margin: 0;
+      color: #6d655d;
+    }
+
+    @media (max-width: 800px) {
+      .split, .form-row, .form-row.subjects, .detail-grid { grid-template-columns: 1fr; }
+      header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">S</div>
+        <div>
+          <h1>Student Management</h1>
+          <p>Desk for records, subjects, and notes</p>
+        </div>
+      </div>
+      <div class="who">
+        <span id="role">Viewing as guest</span>
+        <button type="button" id="auth-btn" class="ghost">Admin login</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Features">
+      <button type="button" role="tab" id="tab-dashboard" aria-controls="dashboard" aria-selected="true">Dashboard</button>
+      <button type="button" role="tab" id="tab-add" aria-controls="add" aria-selected="false">Add student</button>
+      <button type="button" role="tab" id="tab-students" aria-controls="students" aria-selected="false">Student details</button>
+      <button type="button" role="tab" id="tab-subjects" aria-controls="subjects" aria-selected="false">Subjects</button>
+      <button type="button" role="tab" id="tab-notes" aria-controls="notes" aria-selected="false">Notes</button>
+    </nav>
+
+    <section id="dashboard" class="panel active" role="tabpanel" aria-labelledby="tab-dashboard">
+      <div class="card">
+        <h2>Student activity</h2>
+        <p class="hint">Sample overview for this week. The charts use dummy data and stay fixed.</p>
+        <div id="line-chart"></div>
+      </div>
+      <div class="split">
+        <div class="card">
+          <h2>Activity by subject</h2>
+          <p class="hint">Submissions recorded in the sample week.</p>
+          <div id="bar-chart"></div>
+        </div>
+        <div class="card">
+          <h2>Attendance mix</h2>
+          <p class="hint">Share of the sample check-ins.</p>
+          <div id="donut-chart"></div>
+          <div class="legend" id="donut-legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="add" class="panel" role="tabpanel" aria-labelledby="tab-add" hidden>
+      <div class="card">
+        <h2>Add student</h2>
+        <p class="hint">Only an admin can create a student. A registration number is generated on save.</p>
+        <div id="add-locked" class="banner">
+          <p style="margin:0 0 10px">You are viewing as a guest. Sign in as admin to add a student.</p>
+          <button type="button" id="login-from-add">Admin login</button>
+          <p class="meta">Demo admin: admin / admin123</p>
+        </div>
+        <form id="add-form" hidden>
+          <div class="form-row">
+            <label>Full name
+              <input id="student-name" name="name" required placeholder="Jordan Lee">
+            </label>
+            <label>Grade
+              <select id="student-grade" name="grade" required>
+                <option value="9">9</option>
+                <option value="10" selected>10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+            </label>
+            <label>Email
+              <input id="student-email" name="email" type="email" placeholder="jordan@school.edu">
+            </label>
+            <button type="submit">Add student</button>
+          </div>
+          <p class="error" id="add-error"></p>
+        </form>
+        <div id="reg-box" class="reg-box" hidden>
+          <span>Registration number</span>
+          <strong id="reg-value"></strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="students" class="panel" role="tabpanel" aria-labelledby="tab-students" hidden>
+      <div class="card">
+        <h2>Student details</h2>
+        <p class="hint" id="student-count"></p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Registration number</th>
+                <th>Name</th>
+                <th>Grade</th>
+                <th>Email</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="student-rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="student-empty" hidden>No students yet.</p>
+      </div>
+      <div class="card" id="detail-card" hidden>
+        <h2>Selected student</h2>
+        <dl class="detail-grid" id="detail-grid"></dl>
+      </div>
+    </section>
+
+    <section id="subjects" class="panel" role="tabpanel" aria-labelledby="tab-subjects" hidden>
+      <div class="card">
+        <h2>Subjects</h2>
+        <p class="hint">Add a subject, or remove one from the list.</p>
+        <form id="subject-form">
+          <div class="form-row subjects">
+            <label>Subject name
+              <input id="subject-name" required placeholder="Chemistry">
+            </label>
+            <label>Code
+              <input id="subject-code" required placeholder="CHE101" maxlength="10">
+            </label>
+            <button type="submit">Add subject</button>
+          </div>
+          <p class="error" id="subject-error"></p>
+        </form>
+        <div class="subject-list" id="subject-list"></div>
+        <p class="empty" id="subject-empty" hidden>No subjects yet.</p>
+      </div>
+    </section>
+
+    <section id="notes" class="panel" role="tabpanel" aria-labelledby="tab-notes" hidden>
+      <div class="card" id="note-list-card">
+        <h2>Notes</h2>
+        <p class="hint">Open a note to read it.</p>
+        <div class="note-list" id="note-list"></div>
+      </div>
+      <div class="card reader" id="note-reader" hidden>
+        <button type="button" class="ghost" id="note-back">All notes</button>
+        <h2 id="note-title"></h2>
+        <p class="meta" id="note-meta"></p>
+        <div class="prose" id="note-body"></div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="login-dialog">
+    <form method="dialog" id="login-form">
+      <h2>Admin login</h2>
+      <p class="hint">Demo account: admin / admin123</p>
+      <label>Username
+        <input id="login-user" autocomplete="username" required>
+      </label>
+      <label style="margin-top:10px">Password
+        <input id="login-pass" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="error" id="login-error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="ghost" id="login-cancel">Cancel</button>
+        <button type="submit">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "sms-v1";
+    const ACTIVITY = {
+      line: [
+        { label: "Mon", value: 42 },
+        { label: "Tue", value: 55 },
+        { label: "Wed", value: 48 },
+        { label: "Thu", value: 63 },
+        { label: "Fri", value: 58 },
+        { label: "Sat", value: 24 },
+        { label: "Sun", value: 18 }
+      ],
+      bars: [
+        { label: "Math", value: 36 },
+        { label: "English", value: 28 },
+        { label: "Physics", value: 22 },
+        { label: "History", value: 18 },
+        { label: "Art", value: 12 }
+      ],
+      donut: [
+        { label: "Present", value: 72, color: "#0e6b66" },
+        { label: "Late", value: 14, color: "#d4a017" },
+        { label: "Absent", value: 14, color: "#c4552a" }
+      ]
+    };
+
+    const seed = () => ({
+      seq: 1006,
+      students: [
+        { id: "s1", studentRegistrationNumber: "SRN-2026-1001", name: "Amina Rahman", grade: "10", email: "amina@school.edu", added: "2026-01-12" },
+        { id: "s2", studentRegistrationNumber: "SRN-2026-1002", name: "Leo Martins", grade: "10", email: "leo@school.edu", added: "2026-01-14" },
+        { id: "s3", studentRegistrationNumber: "SRN-2026-1003", name: "Priya Shah", grade: "11", email: "priya@school.edu", added: "2026-02-02" },
+        { id: "s4", studentRegistrationNumber: "SRN-2026-1004", name: "Noah Kim", grade: "9", email: "noah@school.edu", added: "2026-02-18" },
+        { id: "s5", studentRegistrationNumber: "SRN-2026-1005", name: "Sara Okonkwo", grade: "11", email: "sara@school.edu", added: "2026-03-01" },
+        { id: "s6", studentRegistrationNumber: "SRN-2026-1006", name: "Jonah Ellis", grade: "9", email: "jonah@school.edu", added: "2026-03-09" }
+      ],
+      subjects: [
+        { id: "sub1", name: "Mathematics", code: "MAT101" },
+        { id: "sub2", name: "English", code: "ENG101" },
+        { id: "sub3", name: "Physics", code: "PHY201" },
+        { id: "sub4", name: "History", code: "HIS110" }
+      ],
+      notes: [
+        {
+          id: "n1",
+          title: "Quadratic equations",
+          subject: "Mathematics",
+          date: "2026-03-12",
+          paragraphs: [
+            "A quadratic equation has the form ax² + bx + c = 0, where a is not zero.",
+            "The discriminant b² − 4ac tells you how many real solutions to expect: two, one, or none.",
+            "Complete the square when you need the vertex form, and use the quadratic formula when the numbers are messy."
+          ]
+        },
+        {
+          id: "n2",
+          title: "Lab safety before circuits",
+          subject: "Physics",
+          date: "2026-03-18",
+          paragraphs: [
+            "Check that the power supply is off before you touch a lead.",
+            "Keep liquids away from the bench, and report a warm resistor instead of working around it.",
+            "Write the measured voltage next to the predicted value so the difference is easy to see."
+          ]
+        },
+        {
+          id: "n3",
+          title: "Paragraph unity",
+          subject: "English",
+          date: "2026-03-20",
+          paragraphs: [
+            "A paragraph should make one claim and stay with it.",
+            "Open with the point, follow with evidence, and close by saying what the evidence shows.",
+            "If a sentence introduces a new topic, it belongs in the next paragraph."
+          ]
+        },
+        {
+          id: "n4",
+          title: "Reading a primary source",
+          subject: "History",
+          date: "2026-03-22",
+          paragraphs: [
+            "Note who wrote the source, when, and who they expected to read it.",
+            "Separate what the source states from what you infer about the period.",
+            "A single letter is evidence of a viewpoint, not of everything that happened that year."
+          ]
+        }
+      ]
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return seed();
+        const data = JSON.parse(raw);
+        if (!data.students || !data.subjects || !data.notes || !data.seq) return seed();
+        return data;
+      } catch {
+        return seed();
+      }
+    }
+
+    let state = loadState();
+    let admin = sessionStorage.getItem("sms-admin") === "1";
+    let selectedId = null;
+    let pendingRemove = null;
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function uid(prefix) {
+      return prefix + Math.random().toString(36).slice(2, 8);
+    }
+
+    function nextRegistrationNumber() {
+      state.seq += 1;
+      return "SRN-" + new Date().getFullYear() + "-" + String(state.seq).padStart(4, "0");
+    }
+
+    function lineChart(points) {
+      const w = 720;
+      const h = 260;
+      const pad = { l: 36, r: 12, t: 16, b: 32 };
+      const max = Math.max(...points.map((p) => p.value));
+      const innerW = w - pad.l - pad.r;
+      const innerH = h - pad.t - pad.b;
+      const coords = points.map((p, i) => {
+        const x = pad.l + (i / (points.length - 1)) * innerW;
+        const y = pad.t + (1 - p.value / max) * innerH;
+        return [x, y];
+      });
+      const line = coords.map((c, i) => (i ? "L" : "M") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+      const area = line + " L" + coords[coords.length - 1][0].toFixed(1) + "," + (pad.t + innerH) + " L" + coords[0][0].toFixed(1) + "," + (pad.t + innerH) + " Z";
+      const grid = [0, 0.5, 1].map((t) => {
+        const y = pad.t + (1 - t) * innerH;
+        const label = Math.round(max * t);
+        return '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (w - pad.r) + '" y2="' + y + '" stroke="#eee6dc"/>' +
+          '<text x="' + (pad.l - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6d655d">' + label + "</text>";
+      }).join("");
+      const labels = points.map((p, i) => {
+        return '<text x="' + coords[i][0] + '" y="' + (h - 8) + '" text-anchor="middle" font-size="12" fill="#4d463f">' + p.label + "</text>";
+      }).join("");
+      const dots = coords.map((c) => '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="#0e6b66"/>').join("");
+      return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Line chart of daily student activity">' +
+        grid +
+        '<path d="' + area + '" fill="#0e6b66" opacity="0.12"/>' +
+        '<path d="' + line + '" fill="none" stroke="#0e6b66" stroke-width="2.5"/>' +
+        dots + labels + "</svg>";
+    }
+
+    function barChart(bars) {
+      const w = 520;
+      const h = 260;
+      const pad = { l: 36, r: 12, t: 12, b: 32 };
+      const max = Math.max(...bars.map((b) => b.value));
+      const innerW = w - pad.l - pad.r;
+      const innerH = h - pad.t - pad.b;
+      const gap = 14;
+      const barW = (innerW - gap * (bars.length - 1)) / bars.length;
+      const grid = [0, 0.5, 1].map((t) => {
+        const y = pad.t + (1 - t) * innerH;
+        return '<line x1="' + pad.l + '" y1="' + y + '" x2="' + (w - pad.r) + '" y2="' + y + '" stroke="#eee6dc"/>' +
+          '<text x="' + (pad.l - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#6d655d">' + Math.round(max * t) + "</text>";
+      }).join("");
+      const rects = bars.map((b, i) => {
+        const bh = (b.value / max) * innerH;
+        const x = pad.l + i * (barW + gap);
+        const y = pad.t + innerH - bh;
+        return '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + bh + '" rx="6" fill="#0e6b66">' +
+          '<title>' + b.label + ": " + b.value + "</title></rect>" +
+          '<text x="' + (x + barW / 2) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="12" fill="#4d463f">' + b.label + "</text>";
+      }).join("");
+      return '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Bar chart of activity by subject">' + grid + rects + "</svg>";
+    }
+
+    function donutChart(segments) {
+      const total = segments.reduce((sum, s) => sum + s.value, 0);
+      const r = 70;
+      const c = 2 * Math.PI * r;
+      let offset = 0;
+      const rings = segments.map((s) => {
+        const len = (s.value / total) * c;
+        const circle = '<circle cx="100" cy="100" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="22" ' +
+          'stroke-dasharray="' + len.toFixed(2) + " " + (c - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" ' +
+          'transform="rotate(-90 100 100)"/>';
+        offset += len;
+        return circle;
+      }).join("");
+      return '<svg viewBox="0 0 200 200" role="img" aria-label="Donut chart of attendance mix">' +
+        rings +
+        '<circle cx="100" cy="100" r="48" fill="#fffdfb"/>' +
+        '<text x="100" y="96" text-anchor="middle" font-size="22" font-weight="700" fill="#1c1916">' + total + "</text>" +
+        '<text x="100" y="116" text-anchor="middle" font-size="11" fill="#6d655d">check-ins</text>' +
+        "</svg>";
+    }
+
+    function drawCharts() {
+      document.getElementById("line-chart").innerHTML = lineChart(ACTIVITY.line);
+      document.getElementById("bar-chart").innerHTML = barChart(ACTIVITY.bars);
+      document.getElementById("donut-chart").innerHTML = donutChart(ACTIVITY.donut);
+      const legend = document.getElementById("donut-legend");
+      legend.replaceChildren();
+      ACTIVITY.donut.forEach((s) => {
+        const item = document.createElement("span");
+        const swatch = document.createElement("span");
+        swatch.className = "swatch";
+        swatch.style.background = s.color;
+        item.append(swatch, document.createTextNode(s.label + " " + s.value + "%"));
+        legend.append(item);
+      });
+    }
+
+    function applyAuth() {
+      document.getElementById("role").textContent = admin ? "Signed in as admin" : "Viewing as guest";
+      document.getElementById("auth-btn").textContent = admin ? "Log out" : "Admin login";
+      document.getElementById("add-locked").hidden = admin;
+      document.getElementById("add-form").hidden = !admin;
+      document.querySelectorAll("[data-remove-student]").forEach((button) => {
+        button.disabled = !admin;
+        button.title = admin ? "Remove student" : "Admin only";
+      });
+    }
+
+    function renderStudents() {
+      const body = document.getElementById("student-rows");
+      body.replaceChildren();
+      document.getElementById("student-count").textContent = state.students.length + " students on record.";
+      document.getElementById("student-empty").hidden = state.students.length > 0;
+      state.students.forEach((student) => {
+        const tr = document.createElement("tr");
+        if (student.id === selectedId) tr.className = "selected";
+        const reg = document.createElement("td");
+        reg.className = "mono";
+        reg.textContent = student.studentRegistrationNumber;
+        const name = document.createElement("td");
+        name.textContent = student.name;
+        const grade = document.createElement("td");
+        grade.textContent = student.grade;
+        const email = document.createElement("td");
+        email.textContent = student.email || "—";
+        const actions = document.createElement("td");
+        const wrap = document.createElement("div");
+        wrap.className = "actions";
+        const details = document.createElement("button");
+        details.type = "button";
+        details.className = "ghost";
+        details.textContent = "Details";
+        details.addEventListener("click", () => showDetails(student.id));
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "danger";
+        remove.dataset.removeStudent = student.id;
+        remove.textContent = pendingRemove === student.id ? "Confirm remove" : "Remove";
+        remove.addEventListener("click", () => removeStudent(student.id));
+        wrap.append(details, remove);
+        actions.append(wrap);
+        tr.append(reg, name, grade, email, actions);
+        body.append(tr);
+      });
+      applyAuth();
+      renderDetails();
+    }
+
+    function renderDetails() {
+      const card = document.getElementById("detail-card");
+      const grid = document.getElementById("detail-grid");
+      const student = state.students.find((item) => item.id === selectedId);
+      if (!student) {
+        card.hidden = true;
+        grid.replaceChildren();
+        return;
+      }
+      card.hidden = false;
+      const fields = [
+        ["Registration number", student.studentRegistrationNumber],
+        ["Name", student.name],
+        ["Grade", student.grade],
+        ["Email", student.email || "—"],
+        ["Added", student.added]
+      ];
+      grid.replaceChildren();
+      fields.forEach(([label, value]) => {
+        const pair = document.createElement("div");
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+        pair.append(dt, dd);
+        grid.append(pair);
+      });
+    }
+
+    function showDetails(id) {
+      selectedId = id;
+      pendingRemove = null;
+      renderStudents();
+      document.getElementById("detail-card").scrollIntoView({ block: "nearest" });
+    }
+
+    function removeStudent(id) {
+      if (!admin) return;
+      if (pendingRemove !== id) {
+        pendingRemove = id;
+        renderStudents();
+        return;
+      }
+      state.students = state.students.filter((student) => student.id !== id);
+      if (selectedId === id) selectedId = null;
+      pendingRemove = null;
+      save();
+      renderStudents();
+    }
+
+    function renderSubjects() {
+      const list = document.getElementById("subject-list");
+      list.replaceChildren();
+      document.getElementById("subject-empty").hidden = state.subjects.length > 0;
+      state.subjects.forEach((subject) => {
+        const row = document.createElement("div");
+        row.className = "row-item";
+        const text = document.createElement("div");
+        const name = document.createElement("strong");
+        name.textContent = subject.name;
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = subject.code;
+        text.append(name, meta);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "danger";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          state.subjects = state.subjects.filter((item) => item.id !== subject.id);
+          save();
+          renderSubjects();
+        });
+        row.append(text, remove);
+        list.append(row);
+      });
+    }
+
+    function renderNotes() {
+      const list = document.getElementById("note-list");
+      list.replaceChildren();
+      state.notes.forEach((note) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "note-item";
+        const text = document.createElement("span");
+        const title = document.createElement("strong");
+        title.textContent = note.title;
+        const meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = note.subject + " · " + note.date;
+        text.append(title, meta);
+        const read = document.createElement("span");
+        read.textContent = "Read";
+        button.append(text, read);
+        button.addEventListener("click", () => openNote(note.id));
+        list.append(button);
+      });
+    }
+
+    function openNote(id) {
+      const note = state.notes.find((item) => item.id === id);
+      if (!note) return;
+      document.getElementById("note-list-card").hidden = true;
+      const reader = document.getElementById("note-reader");
+      reader.hidden = false;
+      document.getElementById("note-title").textContent = note.title;
+      document.getElementById("note-meta").textContent = note.subject + " · " + note.date;
+      const body = document.getElementById("note-body");
+      body.replaceChildren();
+      note.paragraphs.forEach((paragraph) => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        body.append(p);
+      });
+    }
+
+    function showTab(name) {
+      document.querySelectorAll(".tabs [role='tab']").forEach((tab) => {
+        const on = tab.id === "tab-" + name;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        const on = panel.id === name;
+        panel.classList.toggle("active", on);
+        panel.hidden = !on;
+      });
+    }
+
+    function openLogin() {
+      document.getElementById("login-error").textContent = "";
+      document.getElementById("login-dialog").showModal();
+    }
+
+    document.querySelector(".tabs").addEventListener("click", (event) => {
+      const tab = event.target.closest("[role='tab']");
+      if (!tab) return;
+      showTab(tab.id.replace("tab-", ""));
+    });
+
+    document.getElementById("auth-btn").addEventListener("click", () => {
+      if (admin) {
+        admin = false;
+        sessionStorage.removeItem("sms-admin");
+        pendingRemove = null;
+        applyAuth();
+        renderStudents();
+        return;
+      }
+      openLogin();
+    });
+
+    document.getElementById("login-from-add").addEventListener("click", openLogin);
+    document.getElementById("login-cancel").addEventListener("click", () => {
+      document.getElementById("login-dialog").close();
+    });
+
+    document.getElementById("login-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const user = document.getElementById("login-user").value.trim();
+      const pass = document.getElementById("login-pass").value;
+      if (user === "admin" && pass === "admin123") {
+        admin = true;
+        sessionStorage.setItem("sms-admin", "1");
+        document.getElementById("login-dialog").close();
+        applyAuth();
+        renderStudents();
+        return;
+      }
+      document.getElementById("login-error").textContent = "Those credentials do not match the admin account.";
+    });
+
+    document.getElementById("add-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!admin) return;
+      const name = document.getElementById("student-name").value.trim();
+      const grade = document.getElementById("student-grade").value;
+      const email = document.getElementById("student-email").value.trim();
+      const error = document.getElementById("add-error");
+      if (!name) {
+        error.textContent = "Enter the student's name.";
+        return;
+      }
+      if (email && !email.includes("@")) {
+        error.textContent = "Enter a valid email or leave it blank.";
+        return;
+      }
+      error.textContent = "";
+      const studentRegistrationNumber = nextRegistrationNumber();
+      const student = {
+        id: uid("s"),
+        studentRegistrationNumber,
+        name,
+        grade,
+        email,
+        added: new Date().toISOString().slice(0, 10)
+      };
+      state.students.push(student);
+      selectedId = student.id;
+      save();
+      event.target.reset();
+      document.getElementById("reg-box").hidden = false;
+      document.getElementById("reg-value").textContent = studentRegistrationNumber;
+      renderStudents();
+    });
+
+    document.getElementById("subject-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("subject-name").value.trim();
+      const code = document.getElementById("subject-code").value.trim().toUpperCase();
+      const error = document.getElementById("subject-error");
+      if (!name || !code) {
+        error.textContent = "Enter a subject name and code.";
+        return;
+      }
+      if (state.subjects.some((subject) => subject.code === code)) {
+        error.textContent = "That subject code is already in use.";
+        return;
+      }
+      error.textContent = "";
+      state.subjects.push({ id: uid("sub"), name, code });
+      save();
+      event.target.reset();
+      renderSubjects();
+    });
+
+    document.getElementById("note-back").addEventListener("click", () => {
+      document.getElementById("note-reader").hidden = true;
+      document.getElementById("note-list-card").hidden = false;
+    });
+
+    drawCharts();
+    renderStudents();
+    renderSubjects();
+    renderNotes();
+    applyAuth();
+    showTab("dashboard");
+  </script>
+</body>
+</html>
